@@ -49,14 +49,13 @@ Using IAM Credentials allows you to provide access to the AWS api without storin
 // Add this line
 import com.netflix.priam.aws.IAMCredential;
 
-public class PriamGuiceModule extends AbstractModule
-{
-    public class PriamGuiceModule extends AbstractModule
+public class PriamGuiceModule extends AbstractModule {
+    protected void configure() {
         bind(IBackupFileSystem.class).annotatedWith(Names.named("backup")).to(S3FileSystem.class);
         bind(IBackupFileSystem.class).annotatedWith(Names.named("incr_restore")).to(S3FileSystem.class);
         bind(IBackupFileSystem.class).annotatedWith(Names.named("backup_status")).to(S3FileSystem.class);
-        // Remove this line and replace with the one below
-        // bind(ICredential.class).to(ClearCredential.class);
+        .....
+        // Add this line 
         bind(ICredential.class).to(IAMCredential.class);
     }
 }
